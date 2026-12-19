@@ -3,7 +3,7 @@ package com.example.goar.data.repository;
 import com.example.goar.data.model.User;
 
 public final class SessionManager {
-    private static User currentUser = MockData.getCurrentUser();
+    private static User currentUser;
 
     private SessionManager() {
     }

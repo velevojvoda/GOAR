@@ -108,4 +108,46 @@
     <string name="shopping_archived">List archived</string>
     <string name="shopping_reactivated">List reactivated</string>
     <string name="shopping_copied">New list created</string>
+
+    <string name="auth_login_title">Log in</string>
+    <string name="auth_login_subtitle">Log in to find, save and cook recipes</string>
+    <string name="auth_login">Log in</string>
+    <string name="auth_username_or_email">Username or email</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_no_account">Don\'t have an account? Register</string>
+    <string name="auth_have_account">Already have an account? Log in</string>
+    <string name="auth_back_to_login">Back to login</string>
+
+    <string name="auth_register_title">Create account</string>
+    <string name="auth_register_subtitle">After registering, we will send you an email to activate your account.</string>
+    <string name="auth_register">Register</string>
+    <string name="auth_username_helper">3–20 characters: letters, numbers, . and _</string>
+    <string name="auth_password_helper">At least 8 characters, with a letter and a number</string>
+    <string name="auth_register_success_title">Check your email</string>
+    <string name="auth_register_success_message">We sent an activation link to %1$s. Open it, then log in.</string>
+
+    <string name="auth_forgot_title">Reset password</string>
+    <string name="auth_forgot_subtitle">Enter your email and we will send you a link to set a new password.</string>
+    <string name="auth_forgot_send">Send reset link</string>
+    <string name="auth_forgot_success">If an account exists for this email, a reset link has been sent. Check your inbox and spam folder.</string>
+
+    <string name="auth_error_required">Required</string>
+    <string name="auth_error_username_invalid">Use 3–20 letters, numbers, . or _</string>
+    <string name="auth_error_email_invalid">Enter a valid email address</string>
+    <string name="auth_error_password_rules">At least 8 characters, with a letter and a number</string>
+    <string name="auth_error_passwords_dont_match">Passwords do not match</string>
+    <string name="auth_error_invalid_credentials">Wrong username, email or password.</string>
+    <string name="auth_error_email_not_verified">Your account is not activated yet. We sent you a new activation email.</string>
+    <string name="auth_error_username_taken">This username is already taken.</string>
+    <string name="auth_error_email_taken">An account with this email already exists.</string>
+    <string name="auth_error_profile_missing">Your account data could not be found. Please register again or contact the admin.</string>
+    <string name="auth_error_network">No internet connection. Try again.</string>
+    <string name="auth_error_too_many_requests">Too many attempts. Wait a moment and try again.</string>
+    <string name="auth_error_permission_denied">The database refused the request (Firestore rules).</string>
+    <string name="auth_error_unknown">Something went wrong. Try again.</string>
+
 </resources>
