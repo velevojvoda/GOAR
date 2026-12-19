@@ -17,10 +17,12 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.example.goar.R;
 import com.example.goar.data.model.User;
+import com.example.goar.data.repository.AuthRepository;
 import com.example.goar.data.repository.FirestoreSeeder;
 import com.example.goar.data.repository.SessionManager;
 import com.example.goar.databinding.ActivityMainBinding;
 import com.example.goar.databinding.NavHeaderBinding;
+import android.content.Intent;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -31,6 +33,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!SessionManager.isLoggedIn()) {
+            openAuth();
+            return;
+        }
         WindowCompat.enableEdgeToEdge(getWindow());
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -69,14 +75,23 @@ public class MainActivity extends AppCompatActivity {
 
         binding.navView.setNavigationItemSelectedListener(item -> {
             if (item.getItemId() == R.id.nav_logout) {
-                SessionManager.logout();
+                AuthRepository.getInstance().logout();
                 Toast.makeText(this, R.string.logged_out, Toast.LENGTH_SHORT).show();
+                openAuth();
+                return true;
             } else {
                 NavigationUI.onNavDestinationSelected(item, navController);
             }
             binding.drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });
+    }
+
+    private void openAuth() {
+        Intent intent = new Intent(this, AuthActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     private void setupBackPress() {
