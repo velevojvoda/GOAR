@@ -6,7 +6,6 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.goar.data.model.Ingredient;
-import com.example.goar.data.model.IngredientType;
 import com.example.goar.data.model.MeasurementUnit;
 import com.example.goar.data.model.PantryItem;
 import com.example.goar.data.model.User;
@@ -144,9 +143,9 @@ public final class PantryRepository {
     }
 
     private static PantryItem toItem(DocumentSnapshot document) {
-        MeasurementUnit unit = toUnit(document.getString("unit"));
-        Ingredient ingredient = toIngredient(document.getString("ingredientId"),
-                document.getString("ingredientName"), unit);
+        MeasurementUnit unit = FirestoreConverter.toUnit(document.getString("unit"));
+        Ingredient ingredient = FirestoreConverter.toIngredient(document.getString("ingredientId"),
+                document.getString("ingredientName"), null, unit);
 
         PantryItem item = new PantryItem(document.getId(), ingredient);
         item.setBrand(document.getString("brand"));
@@ -155,21 +154,6 @@ public final class PantryRepository {
         item.setExpiryDate(toLocalDate(document.getTimestamp("expiryDate")));
         item.setBarcode(document.getString("barcode"));
         return item;
-    }
-
-    private static Ingredient toIngredient(String id, String name, MeasurementUnit unit) {
-        for (Ingredient ingredient : MockData.getIngredients()) {
-            if (ingredient.getId().equals(id)) return ingredient;
-        }
-        return new Ingredient(id, name != null ? name : "", null,
-                unit != null ? unit : MeasurementUnit.PIECE, IngredientType.GENERIC);
-    }
-
-    private static MeasurementUnit toUnit(String name) {
-        for (MeasurementUnit unit : MeasurementUnit.values()) {
-            if (unit.name().equals(name)) return unit;
-        }
-        return null;
     }
 
     private static Timestamp toTimestamp(LocalDate date) {

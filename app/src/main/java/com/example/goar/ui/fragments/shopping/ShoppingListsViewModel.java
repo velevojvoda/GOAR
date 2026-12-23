@@ -15,12 +15,12 @@ public class ShoppingListsViewModel extends ViewModel {
     public static final int TAB_ACTIVE = 0;
     public static final int TAB_ARCHIVE = 1;
 
-    private final ShoppingListRepository repository = ShoppingListRepository.getInstance();
+    private final LiveData<List<ShoppingList>> lists = ShoppingListRepository.getInstance().getLists();
     private final MutableLiveData<Integer> selectedTab = new MutableLiveData<>(TAB_ACTIVE);
     private final MediatorLiveData<List<ShoppingList>> visibleLists = new MediatorLiveData<>();
 
     public ShoppingListsViewModel() {
-        visibleLists.addSource(repository.getLists(), lists -> updateVisibleLists());
+        visibleLists.addSource(lists, updated -> updateVisibleLists());
         visibleLists.addSource(selectedTab, tab -> updateVisibleLists());
     }
 
@@ -37,7 +37,7 @@ public class ShoppingListsViewModel extends ViewModel {
     }
 
     private void updateVisibleLists() {
-        List<ShoppingList> allLists = repository.getLists().getValue();
+        List<ShoppingList> allLists = lists.getValue();
         Integer tab = selectedTab.getValue();
         if (allLists == null || tab == null) return;
 
