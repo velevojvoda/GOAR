@@ -83,7 +83,7 @@ Shared agreement for the database. Change only after the team agrees.
 List items:
 - `recipes.ingredients[]`: ingredientId, ingredientName, type, quantity, unit
 - `recipes.steps[]`: order, title, description, imageUrls, preparationType, durationMinutes
-- `shoppingLists.items[]`: ingredientId, ingredientName, type, quantity, unit, purchased
+- `shoppingLists.items[]`: id, ingredientId, ingredientName, type, quantity, unit, purchased
 
 Notes:
 - `allergenIds`, `ingredientIds` and `preparationTypes` in `recipes` are filled when a recipe is saved, so search can filter by them.

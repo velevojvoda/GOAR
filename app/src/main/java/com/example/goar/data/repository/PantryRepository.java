@@ -1,30 +1,42 @@
 package com.example.goar.data.repository;
 
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.goar.data.model.Ingredient;
 import com.example.goar.data.model.MeasurementUnit;
 import com.example.goar.data.model.PantryItem;
+import com.example.goar.data.model.User;
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
-import java.util.UUID;
+import java.util.Map;
 
 public final class PantryRepository {
+    private static final String TAG = "PantryRepository";
     private static PantryRepository instance;
 
-    private final List<PantryItem> items = new ArrayList<>();
+    private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private final MutableLiveData<List<PantryItem>> itemsLiveData = new MutableLiveData<>();
 
+    private List<PantryItem> items = new ArrayList<>();
+    private String userId;
+    private ListenerRegistration registration;
+
     private PantryRepository() {
-        items.add(createItem(MockData.MILK, null, 1000.0, MeasurementUnit.MILLILITER, LocalDate.now().plusDays(3)));
-        items.add(createItem(MockData.EGG, null, 6.0, MeasurementUnit.PIECE, LocalDate.now().plusDays(14)));
-        items.add(createItem(MockData.YOGURT_BRANDED, "Imlek", 400.0, MeasurementUnit.GRAM, LocalDate.now().minusDays(1)));
-        items.add(createItem(MockData.FLOUR, null, 1.0, MeasurementUnit.KILOGRAM, null));
-        items.add(createItem(MockData.SALT, null, null, null, null));
-        publish();
     }
 
     public static PantryRepository getInstance() {
@@ -35,10 +47,12 @@ public final class PantryRepository {
     }
 
     public LiveData<List<PantryItem>> getItems() {
+        listenForCurrentUser();
         return itemsLiveData;
     }
 
     public PantryItem getItemById(String id) {
+        listenForCurrentUser();
         for (PantryItem item : items) {
             if (item.getId().equals(id)) return item;
         }
@@ -46,37 +60,109 @@ public final class PantryRepository {
     }
 
     public void add(PantryItem item) {
-        item.setId(UUID.randomUUID().toString());
-        items.add(item);
-        publish();
+        CollectionReference pantry = pantry();
+        if (pantry == null) return;
+        DocumentReference document = pantry.document();
+        item.setId(document.getId());
+        save(document, item);
     }
 
     public void update(PantryItem item) {
-        for (int i = 0; i < items.size(); i++) {
-            if (items.get(i).getId().equals(item.getId())) {
-                items.set(i, item);
-                break;
-            }
-        }
-        publish();
+        CollectionReference pantry = pantry();
+        if (pantry == null) return;
+        save(pantry.document(item.getId()), item);
     }
 
     public void delete(String id) {
-        items.removeIf(item -> item.getId().equals(id));
-        publish();
+        CollectionReference pantry = pantry();
+        if (pantry == null) return;
+        pantry.document(id).delete()
+                .addOnFailureListener(e -> Log.e(TAG, "Delete failed", e));
     }
 
-    private void publish() {
-        itemsLiveData.setValue(new ArrayList<>(items));
+    private void save(DocumentReference document, PantryItem item) {
+        document.set(toMap(item))
+                .addOnFailureListener(e -> Log.e(TAG, "Save failed", e));
     }
 
-    private static PantryItem createItem(Ingredient ingredient, String brand, Double quantity,
-                                         MeasurementUnit unit, LocalDate expiryDate) {
-        PantryItem item = new PantryItem(UUID.randomUUID().toString(), ingredient);
-        item.setBrand(brand);
-        item.setQuantity(quantity);
+    private CollectionReference pantry() {
+        User user = SessionManager.getCurrentUser();
+        return user == null ? null
+                : db.collection("users").document(user.getId()).collection("pantry");
+    }
+
+    private void listenForCurrentUser() {
+        User user = SessionManager.getCurrentUser();
+        String currentId = user != null ? user.getId() : null;
+        if (currentId != null && currentId.equals(userId)) return;
+
+        stopListening();
+        if (currentId == null) return;
+
+        userId = currentId;
+        registration = pantry().addSnapshotListener((snapshot, error) -> {
+            if (!currentId.equals(userId)) return;
+            if (error != null || snapshot == null) {
+                Log.w(TAG, "Listening stopped", error);
+                stopListening();
+                return;
+            }
+            List<PantryItem> loaded = new ArrayList<>();
+            for (DocumentSnapshot document : snapshot.getDocuments()) {
+                loaded.add(toItem(document));
+            }
+            loaded.sort(Comparator.comparing(item -> item.getIngredient().getName(),
+                    String.CASE_INSENSITIVE_ORDER));
+            publish(loaded);
+        });
+    }
+
+    private void stopListening() {
+        if (registration == null) return;
+        registration.remove();
+        registration = null;
+        userId = null;
+        publish(new ArrayList<>());
+    }
+
+    private void publish(List<PantryItem> newItems) {
+        items = newItems;
+        itemsLiveData.setValue(new ArrayList<>(newItems));
+    }
+
+    private static Map<String, Object> toMap(PantryItem item) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("ingredientId", item.getIngredient().getId());
+        data.put("ingredientName", item.getIngredient().getName());
+        data.put("brand", item.getBrand());
+        data.put("quantity", item.getQuantity());
+        data.put("unit", item.getUnit() != null ? item.getUnit().name() : null);
+        data.put("expiryDate", toTimestamp(item.getExpiryDate()));
+        data.put("barcode", item.getBarcode());
+        return data;
+    }
+
+    private static PantryItem toItem(DocumentSnapshot document) {
+        MeasurementUnit unit = FirestoreConverter.toUnit(document.getString("unit"));
+        Ingredient ingredient = FirestoreConverter.toIngredient(document.getString("ingredientId"),
+                document.getString("ingredientName"), null, unit);
+
+        PantryItem item = new PantryItem(document.getId(), ingredient);
+        item.setBrand(document.getString("brand"));
+        item.setQuantity(document.getDouble("quantity"));
         item.setUnit(unit);
-        item.setExpiryDate(expiryDate);
+        item.setExpiryDate(toLocalDate(document.getTimestamp("expiryDate")));
+        item.setBarcode(document.getString("barcode"));
         return item;
+    }
+
+    private static Timestamp toTimestamp(LocalDate date) {
+        return date == null ? null
+                : new Timestamp(date.atStartOfDay(ZoneOffset.UTC).toEpochSecond(), 0);
+    }
+
+    private static LocalDate toLocalDate(Timestamp timestamp) {
+        return timestamp == null ? null
+                : Instant.ofEpochSecond(timestamp.getSeconds()).atZone(ZoneOffset.UTC).toLocalDate();
     }
 }
