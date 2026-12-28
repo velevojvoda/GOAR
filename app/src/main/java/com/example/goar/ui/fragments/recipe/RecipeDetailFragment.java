@@ -15,7 +15,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.goar.R;
 import com.example.goar.data.model.Allergen;
 import com.example.goar.data.model.Origin;
-import com.example.goar.data.model.PreparationType;
 import com.example.goar.data.model.Recipe;
 import com.example.goar.data.model.RecipeIngredient;
 import com.example.goar.data.model.RecipeStep;
@@ -158,7 +157,7 @@ public class RecipeDetailFragment extends Fragment {
                 row.textName.setTextColor(
                         ContextCompat.getColor(requireContext(), R.color.branded_ingredient));
             }
-            row.textQuantity.setText(quantityText(item));
+            row.textQuantity.setText(RecipeIngredientText.quantity(requireContext(), item));
         }
     }
 
@@ -169,7 +168,7 @@ public class RecipeDetailFragment extends Fragment {
             ItemRecipeStepBinding row = ItemRecipeStepBinding.inflate(
                     getLayoutInflater(), binding.containerSteps, true);
             row.textTitle.setText(getString(R.string.recipe_step_title, number++, step.getTitle()));
-            row.textInfo.setText(stepInfo(step));
+            row.textInfo.setText(RecipeStepText.info(requireContext(), step));
             row.textDescription.setText(step.getDescription());
         }
     }
@@ -181,26 +180,6 @@ public class RecipeDetailFragment extends Fragment {
         content.setText(text);
     }
 
-    private String quantityText(RecipeIngredient item) {
-        if (item.getQuantity() == null) return getString(R.string.recipe_to_taste);
-        double quantity = item.getQuantity();
-        String number = quantity == Math.floor(quantity)
-                ? String.valueOf((long) quantity)
-                : String.valueOf(quantity);
-        return item.getUnit() != null ? number + " " + item.getUnit().getSymbol() : number;
-    }
-
-    private String stepInfo(RecipeStep step) {
-        List<String> parts = new ArrayList<>();
-        if (step.getPreparationType() != null) {
-            parts.add(getString(preparationTypeName(step.getPreparationType())));
-        }
-        if (step.getDurationMinutes() != null) {
-            parts.add(getString(R.string.recipe_minutes, step.getDurationMinutes()));
-        }
-        return String.join(" · ", parts);
-    }
-
     @Nullable
     private String originText(@Nullable Origin origin) {
         if (origin == null) return null;
@@ -209,20 +188,6 @@ public class RecipeDetailFragment extends Fragment {
             if (part != null && !part.isEmpty()) parts.add(part);
         }
         return String.join(", ", parts);
-    }
-
-    private int preparationTypeName(PreparationType type) {
-        switch (type) {
-            case BOILING: return R.string.prep_boiling;
-            case BAKING: return R.string.prep_baking;
-            case FRYING: return R.string.prep_frying;
-            case BRAISING: return R.string.prep_braising;
-            case GRILLING: return R.string.prep_grilling;
-            case BREADING: return R.string.prep_breading;
-            case STEAMING: return R.string.prep_steaming;
-            case NO_HEAT: return R.string.prep_no_heat;
-            default: return R.string.prep_other;
-        }
     }
 
     private String nameOrDash(@Nullable Object type) {

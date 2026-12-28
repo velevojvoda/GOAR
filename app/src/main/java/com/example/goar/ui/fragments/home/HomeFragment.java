@@ -36,6 +36,9 @@ public class HomeFragment extends Fragment {
         setupRecyclerView();
         setupSectionChips();
 
+        binding.fabAddRecipe.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.nav_recipe_form));
+
         viewModel.getSelectedSection().observe(getViewLifecycleOwner(), this::showSection);
         viewModel.getRecipes().observe(getViewLifecycleOwner(), this::showRecipes);
 
