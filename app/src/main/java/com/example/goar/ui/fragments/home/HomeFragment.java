@@ -15,7 +15,8 @@ import com.example.goar.R;
 import com.example.goar.data.model.Recipe;
 import com.example.goar.databinding.FragmentHomeBinding;
 import com.example.goar.ui.adapters.RecipeCardAdapter;
-import com.google.android.material.snackbar.Snackbar;
+import androidx.navigation.fragment.NavHostFragment;
+import com.example.goar.ui.fragments.recipe.RecipeDetailFragment;
 
 import java.util.List;
 
@@ -78,9 +79,9 @@ public class HomeFragment extends Fragment {
 
     private void openRecipe(Recipe recipe) {
         RecentRecipesTracker.markViewed(recipe.getId());
-        // TODO: navigate to recipe details when Student 1 adds that screen
-        Snackbar.make(binding.getRoot(), getString(R.string.home_recipe_details_soon, recipe.getName()),
-                Snackbar.LENGTH_SHORT).show();
+        Bundle args = new Bundle();
+        args.putString(RecipeDetailFragment.ARG_RECIPE_ID, recipe.getId());
+        NavHostFragment.findNavController(this).navigate(R.id.nav_recipe_detail, args);
     }
 
     private HomeSection sectionForChip(int chipId) {

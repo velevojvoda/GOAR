@@ -23,6 +23,7 @@ import com.example.goar.data.repository.SessionManager;
 import com.example.goar.databinding.ActivityMainBinding;
 import com.example.goar.databinding.NavHeaderBinding;
 import android.content.Intent;
+import com.example.goar.data.repository.RecipeRepository;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -60,6 +61,7 @@ public class MainActivity extends AppCompatActivity {
         setupDrawer();
         setupBackPress();
         FirestoreSeeder.seedIfEmpty();
+        RecipeRepository.getInstance().seedIfEmpty();
     }
 
     private void setupDrawer() {

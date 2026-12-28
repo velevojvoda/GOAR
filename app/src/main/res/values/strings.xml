@@ -150,4 +150,23 @@
     <string name="auth_error_permission_denied">The database refused the request (Firestore rules).</string>
     <string name="auth_error_unknown">Something went wrong. Try again.</string>
 
+    <string name="recipe_details">Recipe</string>
+    <string name="recipe_not_found">This recipe is not available</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_steps">Preparation</string>
+    <string name="recipe_origin">Origin</string>
+    <string name="recipe_story">Story behind the recipe</string>
+    <string name="recipe_to_taste">to taste</string>
+    <string name="recipe_step_title">%1$d. %2$s</string>
+    <string name="recipe_minutes">%1$d min</string>
+    <string name="prep_boiling">Boiling</string>
+    <string name="prep_baking">Baking</string>
+    <string name="prep_frying">Frying</string>
+    <string name="prep_braising">Braising</string>
+    <string name="prep_grilling">Grilling</string>
+    <string name="prep_breading">Breading</string>
+    <string name="prep_steaming">Steaming</string>
+    <string name="prep_no_heat">No heat</string>
+    <string name="prep_other">Other</string>
+
 </resources>

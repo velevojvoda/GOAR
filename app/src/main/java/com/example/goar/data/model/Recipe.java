@@ -3,6 +3,8 @@ package com.example.goar.data.model;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class Recipe {
     private String id;
@@ -27,6 +29,7 @@ public class Recipe {
     private LocalDateTime createdAt;
 
     private String originalRecipeId;
+    private String originalRecipeName;
     private String modificationNote;
 
     public Recipe(String id, String name, User author, MealType mealType, DishType dishType,
@@ -105,4 +108,18 @@ public class Recipe {
 
     public String getModificationNote() { return modificationNote; }
     public void setModificationNote(String modificationNote) { this.modificationNote = modificationNote; }
+
+    public String getOriginalRecipeName() { return originalRecipeName; }
+    public void setOriginalRecipeName(String originalRecipeName) { this.originalRecipeName = originalRecipeName; }
+
+    public List<Allergen> getAllergens() {
+        Map<String, Allergen> result = new LinkedHashMap<>();
+        for (RecipeIngredient item : ingredients) {
+            for (Allergen allergen : item.getIngredient().getAllergens()) {
+                result.put(allergen.getId(), allergen);
+            }
+        }
+        return new ArrayList<>(result.values());
+    }
+
 }
