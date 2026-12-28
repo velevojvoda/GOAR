@@ -169,4 +169,11 @@
     <string name="prep_no_heat">No heat</string>
     <string name="prep_other">Other</string>
 
+    <string name="recipe_delete">Delete recipe</string>
+    <string name="recipe_delete_title">Delete %1$s?</string>
+    <string name="recipe_delete_message">The recipe will be permanently deleted. This cannot be undone.</string>
+    <string name="recipe_delete_confirm">Delete</string>
+    <string name="recipe_deleted">Recipe deleted</string>
+    <string name="recipe_delete_failed">The recipe could not be deleted</string>
+
 </resources>
