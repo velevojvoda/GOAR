@@ -7,8 +7,9 @@ import androidx.lifecycle.ViewModel;
 import com.example.goar.data.model.PantryItem;
 import com.example.goar.data.model.Recipe;
 import com.example.goar.data.model.RecipeIngredient;
-import com.example.goar.data.repository.MockData;
 import com.example.goar.data.repository.PantryRepository;
+import androidx.lifecycle.MediatorLiveData;
+import com.example.goar.data.repository.RecipeRepository;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -18,10 +19,15 @@ import java.util.Set;
 public class HomeViewModel extends ViewModel {
 
     private final MutableLiveData<HomeSection> selectedSection = new MutableLiveData<>(HomeSection.POPULAR);
-    private final MutableLiveData<List<Recipe>> recipes = new MutableLiveData<>(new ArrayList<>());
+    private final MediatorLiveData<List<Recipe>> recipes = new MediatorLiveData<>();
+    private final RecipeRepository recipeRepository = RecipeRepository.getInstance();
+    private List<Recipe> allRecipes = new ArrayList<>();
 
     public HomeViewModel() {
-        loadRecipes();
+        recipes.addSource(recipeRepository.getRecipes(), loaded -> {
+            allRecipes = loaded;
+            loadRecipes();
+        });
     }
 
     public LiveData<HomeSection> getSelectedSection() {
@@ -45,7 +51,7 @@ public class HomeViewModel extends ViewModel {
 
     private void loadRecipes() {
         HomeSection section = selectedSection.getValue();
-        List<Recipe> all = MockData.getRecipes();
+        List<Recipe> all = allRecipes;
         List<Recipe> result;
 
         switch (section != null ? section : HomeSection.POPULAR) {
@@ -93,7 +99,7 @@ public class HomeViewModel extends ViewModel {
     private List<Recipe> byIds(List<String> ids) {
         List<Recipe> result = new ArrayList<>();
         for (String id : ids) {
-            Recipe recipe = MockData.getRecipeById(id);
+            Recipe recipe = recipeRepository.getRecipeById(id);
             if (recipe != null) {
                 result.add(recipe);
             }

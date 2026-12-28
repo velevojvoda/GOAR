@@ -23,6 +23,18 @@ import com.example.goar.databinding.FragmentRecipeDetailBinding;
 import com.example.goar.databinding.ItemRecipeIngredientBinding;
 import com.example.goar.databinding.ItemRecipeStepBinding;
 
+import android.content.Context;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.widget.Toast;
+
+import androidx.core.view.MenuProvider;
+import androidx.lifecycle.Lifecycle;
+import androidx.navigation.fragment.NavHostFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -31,6 +43,8 @@ public class RecipeDetailFragment extends Fragment {
     public static final String ARG_RECIPE_ID = "recipeId";
 
     private FragmentRecipeDetailBinding binding;
+    private RecipeDetailViewModel viewModel;
+    private Recipe currentRecipe;
 
     @Nullable
     @Override
@@ -44,11 +58,58 @@ public class RecipeDetailFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         String recipeId = requireArguments().getString(ARG_RECIPE_ID);
-        RecipeDetailViewModel viewModel = new ViewModelProvider(this).get(RecipeDetailViewModel.class);
+        viewModel = new ViewModelProvider(this).get(RecipeDetailViewModel.class);
+        setupMenu();
         viewModel.getRecipe(recipeId).observe(getViewLifecycleOwner(), this::showRecipe);
     }
 
+    private void setupMenu() {
+        requireActivity().addMenuProvider(new MenuProvider() {
+            @Override
+            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+                menuInflater.inflate(R.menu.recipe_detail_menu, menu);
+            }
+
+            @Override
+            public void onPrepareMenu(@NonNull Menu menu) {
+                boolean canDelete = currentRecipe != null && viewModel.isAuthor(currentRecipe);
+                menu.findItem(R.id.action_delete_recipe).setVisible(canDelete);
+            }
+
+            @Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.action_delete_recipe) {
+                    confirmDelete(currentRecipe);
+                    return true;
+                }
+                return false;
+            }
+        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+    }
+
+    private void confirmDelete(Recipe recipe) {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.recipe_delete_title, recipe.getName()))
+                .setMessage(R.string.recipe_delete_message)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.recipe_delete_confirm, (dialog, which) -> deleteRecipe(recipe))
+                .show();
+    }
+
+    private void deleteRecipe(Recipe recipe) {
+        // The result can arrive after this screen is closed
+        Context appContext = requireContext().getApplicationContext();
+        viewModel.delete(recipe)
+                .addOnSuccessListener(unused ->
+                        Toast.makeText(appContext, R.string.recipe_deleted, Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e ->
+                        Toast.makeText(appContext, R.string.recipe_delete_failed, Toast.LENGTH_LONG).show());
+        NavHostFragment.findNavController(this).popBackStack();
+    }
+
     private void showRecipe(@Nullable Recipe recipe) {
+        currentRecipe = recipe;
+        requireActivity().invalidateMenu();
         binding.progress.setVisibility(View.GONE);
         binding.textNotFound.setVisibility(recipe == null ? View.VISIBLE : View.GONE);
         binding.content.setVisibility(recipe == null ? View.GONE : View.VISIBLE);
