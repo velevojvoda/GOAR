@@ -20,6 +20,8 @@ import com.example.goar.data.model.Allergen;
 import com.example.goar.data.model.Ingredient;
 import com.example.goar.data.model.MeasurementUnit;
 import com.example.goar.data.model.RecipeIngredient;
+import androidx.lifecycle.Transformations;
+import com.example.goar.data.model.User;
 
 import java.util.LinkedHashSet;
 import java.util.ArrayList;
@@ -39,6 +41,29 @@ public class RecipeFormViewModel extends ViewModel {
     private final List<Ingredient> availableIngredients = MockData.getIngredients();
     private final MutableLiveData<List<RecipeIngredient>> ingredients = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<List<RecipeStep>> steps = new MutableLiveData<>(new ArrayList<>());
+
+    private LiveData<Recipe> recipe;
+    private Recipe original;
+
+    public LiveData<Recipe> getRecipe(String recipeId) {
+        if (recipe == null) {
+            RecipeRepository repository = RecipeRepository.getInstance();
+            recipe = Transformations.map(repository.getRecipes(),
+                    recipes -> repository.getRecipeById(recipeId));
+        }
+        return recipe;
+    }
+    public boolean startEditing(Recipe recipe) {
+        if (recipe == null || original != null) return false;
+        original = recipe;
+        ingredients.setValue(new ArrayList<>(recipe.getIngredients()));
+        steps.setValue(new ArrayList<>(recipe.getSteps()));
+        return true;
+    }
+
+    public boolean isEditing() {
+        return original != null;
+    }
 
     public String[] getMealTypeNames() {
         return namesOf(mealTypes);
@@ -66,11 +91,15 @@ public class RecipeFormViewModel extends ViewModel {
     }
 
     Task<Void> save(RecipeFormInput input) {
-        return RecipeRepository.getInstance().add(createRecipe(input));
+        RecipeRepository repository = RecipeRepository.getInstance();
+        Recipe recipe = createRecipe(input);
+        return isEditing() ? repository.update(recipe) : repository.add(recipe);
     }
 
     Recipe createRecipe(RecipeFormInput input) {
-        Recipe recipe = new Recipe(null, input.name.trim(), SessionManager.getCurrentUser(),
+        String id = isEditing() ? original.getId() : null;
+        User author = isEditing() ? original.getAuthor() : SessionManager.getCurrentUser();
+        Recipe recipe = new Recipe(id, input.name.trim(), author,
                 findByName(mealTypes, input.mealType),
                 findByName(dishTypes, input.dishType),
                 findByName(dietTypes, input.dietType),
@@ -79,6 +108,13 @@ public class RecipeFormViewModel extends ViewModel {
         recipe.setStory(emptyToNull(input.story));
         recipe.setIngredients(new ArrayList<>(ingredients.getValue()));
         recipe.setSteps(numberedSteps());
+        if (isEditing()) {
+            // Not in the form, but update() would clear them
+            recipe.setMainImageUrl(original.getMainImageUrl());
+            recipe.setAdditionalImageUrls(original.getAdditionalImageUrls());
+            recipe.setVideoUrl(original.getVideoUrl());
+            recipe.setModificationNote(original.getModificationNote());
+        }
         return recipe;
     }
 
