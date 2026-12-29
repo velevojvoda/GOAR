@@ -14,7 +14,6 @@
     <string name="title_logout">Logout</string>
 
     <string name="placeholder_home">Home – Student 3</string>
-    <string name="placeholder_search">Search – Student 2</string>
     <string name="placeholder_map">Map – Student 3</string>
     <string name="placeholder_profile">Profile – Student 1</string>
     <string name="placeholder_favorites">Favorites – Student 1</string>
@@ -108,6 +107,37 @@
     <string name="shopping_archived">List archived</string>
     <string name="shopping_reactivated">List reactivated</string>
     <string name="shopping_copied">New list created</string>
+
+    <string name="search_hint">Search recipes by name</string>
+    <string name="search_filters">Filters</string>
+    <string name="search_filters_count">Filters (%1$d)</string>
+    <string name="search_by_ingredients">By ingredients</string>
+    <string name="search_no_results">No recipes match your search</string>
+    <string name="search_time">Preparation time</string>
+    <string name="search_time_from">From</string>
+    <string name="search_time_to">To</string>
+    <string name="search_time_unit">Unit</string>
+    <string name="search_unit_minutes">min</string>
+    <string name="search_unit_hours">h</string>
+    <string name="search_error_time">Enter a number greater than 0</string>
+    <string name="search_error_time_order">Must not be less than the minimum</string>
+    <string name="search_without_allergens">Without allergens</string>
+    <string name="search_clear_filters">Clear all</string>
+    <string name="search_show_recipes">Show recipes</string>
+    <string name="search_source_manual">Choose manually</string>
+    <string name="search_source_pantry">From my pantry</string>
+    <string name="search_ingredient_hint">Find an ingredient</string>
+    <string name="search_no_ingredients">No ingredients found</string>
+    <string name="search_edit_pantry">Edit pantry</string>
+    <string name="search_available_count">Available ingredients: %1$d</string>
+    <string name="search_max_missing">Ingredients that may be missing</string>
+    <string name="search_max_missing_less">Allow fewer missing ingredients</string>
+    <string name="search_max_missing_more">Allow more missing ingredients</string>
+    <string name="search_turn_off">Turn off</string>
+    <string name="search_using_selected">Selected ingredients: %1$d · missing at most: %2$d</string>
+    <string name="search_using_pantry">Pantry ingredients: %1$d · missing at most: %2$d</string>
+    <string name="search_can_make">You can make this now</string>
+    <string name="search_missing">Missing %1$d: %2$s</string>
 
     <string name="auth_login_title">Log in</string>
     <string name="auth_login_subtitle">Log in to find, save and cook recipes</string>

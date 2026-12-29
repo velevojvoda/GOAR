@@ -82,6 +82,16 @@
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorError"
                 tools:text="Contains: Gluten" />
+
+            <TextView
+                android:id="@+id/recipe_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:visibility="gone"
+                tools:text="Missing 2: Milk, Egg"
+                tools:visibility="visible" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
