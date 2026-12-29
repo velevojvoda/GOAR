@@ -18,7 +18,10 @@ import com.example.goar.R;
 import com.example.goar.databinding.FragmentRecipeFormBinding;
 import com.example.goar.ui.fragments.recipe.RecipeFormViewModel.Field;
 import com.google.android.material.textfield.TextInputLayout;
-
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import com.example.goar.data.model.Origin;
+import com.example.goar.data.model.Recipe;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.goar.data.model.PreparationType;
@@ -45,6 +48,8 @@ public class RecipeFormFragment extends Fragment {
     private FragmentRecipeFormBinding binding;
     private RecipeFormViewModel viewModel;
 
+    public static final String ARG_RECIPE_ID = "recipeId";
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -62,6 +67,39 @@ public class RecipeFormFragment extends Fragment {
         binding.buttonAddStep.setOnClickListener(v -> showStepDialog(null));
         binding.buttonSave.setOnClickListener(v -> save());
         viewModel.getSteps().observe(getViewLifecycleOwner(), this::showSteps);
+        String recipeId = getArguments() != null ? getArguments().getString(ARG_RECIPE_ID) : null;
+        if (recipeId != null) setupEditing(recipeId);
+    }
+
+    private void setupEditing(String recipeId) {
+        ActionBar actionBar = ((AppCompatActivity) requireActivity()).getSupportActionBar();
+        if (actionBar != null) actionBar.setTitle(R.string.recipe_edit);
+
+        binding.buttonSave.setEnabled(viewModel.isEditing());
+        viewModel.getRecipe(recipeId).observe(getViewLifecycleOwner(), recipe -> {
+            if (viewModel.startEditing(recipe)) fillForm(recipe);
+            binding.buttonSave.setEnabled(viewModel.isEditing());
+        });
+    }
+
+    private void fillForm(Recipe recipe) {
+        binding.inputName.setText(recipe.getName());
+        binding.inputMealType.setText(nameOf(recipe.getMealType()), false);
+        binding.inputDishType.setText(nameOf(recipe.getDishType()), false);
+        binding.inputDietType.setText(nameOf(recipe.getDietType()), false);
+        binding.inputServings.setText(String.valueOf(recipe.getServings()));
+        binding.inputTotalTime.setText(String.valueOf(recipe.getTotalTimeMinutes()));
+        binding.inputStory.setText(recipe.getStory());
+        Origin origin = recipe.getOrigin();
+        if (origin != null) {
+            binding.inputCountry.setText(origin.getCountry());
+            binding.inputRegion.setText(origin.getRegion());
+            binding.inputCity.setText(origin.getCity());
+        }
+    }
+
+    private String nameOf(@Nullable Object type) {
+        return type != null ? type.toString() : "";
     }
 
     @Override
@@ -189,8 +227,10 @@ public class RecipeFormFragment extends Fragment {
             RecipeStep step = viewModel.getSteps().getValue().get(position);
             dialogBinding.inputTitle.setText(step.getTitle());
             dialogBinding.inputDescription.setText(step.getDescription());
-            dialogBinding.inputType.setText(
-                    getString(RecipeStepText.typeName(step.getPreparationType())), false);
+            if (step.getPreparationType() != null) {
+                dialogBinding.inputType.setText(
+                        getString(RecipeStepText.typeName(step.getPreparationType())), false);
+            }
             if (step.getDurationMinutes() != null) {
                 dialogBinding.inputDuration.setText(String.valueOf(step.getDurationMinutes()));
             }
@@ -258,6 +298,23 @@ public class RecipeFormFragment extends Fragment {
         showErrors(errors);
         if (!errors.isEmpty()) return;
 
+        if (viewModel.isEditing()) {
+            confirmEdit(input);
+        } else {
+            saveRecipe(input);
+        }
+    }
+
+    private void confirmEdit(RecipeFormInput input) {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.recipe_edit_title, input.name.trim()))
+                .setMessage(R.string.recipe_edit_message)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.recipe_edit_confirm, (dialog, which) -> saveRecipe(input))
+                .show();
+    }
+
+    private void saveRecipe(RecipeFormInput input) {
         Context appContext = requireContext().getApplicationContext();
         viewModel.save(input)
                 .addOnSuccessListener(unused ->

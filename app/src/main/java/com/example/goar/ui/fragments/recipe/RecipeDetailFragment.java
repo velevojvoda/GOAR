@@ -71,12 +71,17 @@ public class RecipeDetailFragment extends Fragment {
 
             @Override
             public void onPrepareMenu(@NonNull Menu menu) {
-                boolean canDelete = currentRecipe != null && viewModel.isAuthor(currentRecipe);
-                menu.findItem(R.id.action_delete_recipe).setVisible(canDelete);
+                boolean isAuthor = currentRecipe != null && viewModel.isAuthor(currentRecipe);
+                menu.findItem(R.id.action_edit_recipe).setVisible(isAuthor);
+                menu.findItem(R.id.action_delete_recipe).setVisible(isAuthor);
             }
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.action_edit_recipe) {
+                    openEditForm(currentRecipe);
+                    return true;
+                }
                 if (menuItem.getItemId() == R.id.action_delete_recipe) {
                     confirmDelete(currentRecipe);
                     return true;
@@ -84,6 +89,12 @@ public class RecipeDetailFragment extends Fragment {
                 return false;
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+    }
+
+    private void openEditForm(Recipe recipe) {
+        Bundle args = new Bundle();
+        args.putString(RecipeFormFragment.ARG_RECIPE_ID, recipe.getId());
+        NavHostFragment.findNavController(this).navigate(R.id.nav_recipe_form, args);
     }
 
     private void confirmDelete(Recipe recipe) {
@@ -96,7 +107,6 @@ public class RecipeDetailFragment extends Fragment {
     }
 
     private void deleteRecipe(Recipe recipe) {
-        // The result can arrive after this screen is closed
         Context appContext = requireContext().getApplicationContext();
         viewModel.delete(recipe)
                 .addOnSuccessListener(unused ->

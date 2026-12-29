@@ -222,4 +222,9 @@
     <string name="ingredient_error_duplicate">This ingredient is already in the recipe</string>
     <string name="recipe_error_ingredients">Add at least one ingredient</string>
 
+    <string name="recipe_edit">Edit recipe</string>
+    <string name="recipe_edit_title">Save changes to %1$s?</string>
+    <string name="recipe_edit_message">The current version of the recipe will be replaced.</string>
+    <string name="recipe_edit_confirm">Save</string>
+
 </resources>

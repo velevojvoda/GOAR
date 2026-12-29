@@ -118,6 +118,12 @@
         android:id="@+id/nav_recipe_form"
         android:name="com.example.goar.ui.fragments.recipe.RecipeFormFragment"
         android:label="@string/recipe_add"
-        tools:layout="@layout/fragment_recipe_form" />
+        tools:layout="@layout/fragment_recipe_form">
+        <argument
+            android:name="recipeId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
 
 </navigation>
