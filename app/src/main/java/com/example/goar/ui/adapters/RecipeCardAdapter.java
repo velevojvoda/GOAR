@@ -14,9 +14,11 @@ import com.example.goar.data.model.RecipeIngredient;
 import com.example.goar.databinding.ItemRecipeCardBinding;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -31,6 +33,7 @@ public class RecipeCardAdapter extends RecyclerView.Adapter<RecipeCardAdapter.Re
 
     private final List<Recipe> recipes = new ArrayList<>();
     private final OnRecipeClickListener listener;
+    private Map<String, String> notes = Collections.emptyMap();
 
     public RecipeCardAdapter(OnRecipeClickListener listener) {
         this.listener = listener;
@@ -46,7 +49,8 @@ public class RecipeCardAdapter extends RecyclerView.Adapter<RecipeCardAdapter.Re
 
     @Override
     public void onBindViewHolder(@NonNull RecipeViewHolder holder, int position) {
-        holder.bind(recipes.get(position), listener);
+        Recipe recipe = recipes.get(position);
+        holder.bind(recipe, notes.get(recipe.getId()), listener);
     }
 
     @Override
@@ -55,6 +59,11 @@ public class RecipeCardAdapter extends RecyclerView.Adapter<RecipeCardAdapter.Re
     }
 
     public void setRecipes(List<Recipe> newRecipes) {
+        setRecipes(newRecipes, Collections.emptyMap());
+    }
+
+    public void setRecipes(List<Recipe> newRecipes, Map<String, String> newNotes) {
+        notes = newNotes;
         recipes.clear();
         if (newRecipes != null) {
             recipes.addAll(newRecipes);
@@ -70,7 +79,7 @@ public class RecipeCardAdapter extends RecyclerView.Adapter<RecipeCardAdapter.Re
             this.binding = binding;
         }
 
-        void bind(Recipe recipe, OnRecipeClickListener listener) {
+        void bind(Recipe recipe, String note, OnRecipeClickListener listener) {
             View root = binding.getRoot();
 
             binding.recipeName.setText(recipe.getName());
@@ -97,6 +106,9 @@ public class RecipeCardAdapter extends RecyclerView.Adapter<RecipeCardAdapter.Re
                 binding.recipeAllergens.setText(root.getContext().getString(
                         R.string.recipe_allergens, String.join(", ", allergens)));
             }
+
+            binding.recipeNote.setText(note);
+            binding.recipeNote.setVisibility(note != null ? View.VISIBLE : View.GONE);
 
             // TODO: load recipe.getMainImageUrl() with Glide when recipes have images
             binding.recipeImage.setImageResource(R.drawable.ic_recipe_placeholder);

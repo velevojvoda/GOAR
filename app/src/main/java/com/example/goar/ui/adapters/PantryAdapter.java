@@ -98,6 +98,8 @@ public class PantryAdapter extends RecyclerView.Adapter<PantryAdapter.PantryView
                 binding.textExpiry.setVisibility(View.VISIBLE);
             }
 
+            binding.buttonDelete.setVisibility(listener != null ? View.VISIBLE : View.GONE);
+            if (listener == null) return;
             binding.getRoot().setOnClickListener(v -> listener.onItemClick(item));
             binding.buttonDelete.setOnClickListener(v -> listener.onDeleteClick(item));
         }

@@ -15,7 +15,31 @@
         android:id="@+id/nav_search"
         android:name="com.example.goar.ui.fragments.search.SearchFragment"
         android:label="@string/title_search"
-        tools:layout="@layout/fragment_search" />
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_search_to_ingredients"
+            app:destination="@id/nav_search_ingredients" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_search_ingredients"
+        android:name="com.example.goar.ui.fragments.search.SearchIngredientsFragment"
+        android:label="@string/search_by_ingredients"
+        tools:layout="@layout/fragment_search_ingredients">
+        <action
+            android:id="@+id/action_ingredients_to_pantry"
+            app:destination="@id/nav_search_pantry" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_search_pantry"
+        android:name="com.example.goar.ui.fragments.pantry.PantryFragment"
+        android:label="@string/title_pantry"
+        tools:layout="@layout/fragment_pantry">
+        <action
+            android:id="@+id/action_pantry_to_item_form"
+            app:destination="@id/nav_pantry_item_form" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_map"
