@@ -21,6 +21,7 @@ import com.example.goar.data.model.RecipeStep;
 import com.example.goar.databinding.FragmentRecipeDetailBinding;
 import com.example.goar.databinding.ItemRecipeIngredientBinding;
 import com.example.goar.databinding.ItemRecipeStepBinding;
+import com.example.goar.ui.fragments.discussion.RecipeDiscussionFragment;
 import com.example.goar.ui.fragments.shopping.AddToShoppingListFragment;
 
 import android.content.Context;
@@ -61,6 +62,11 @@ public class RecipeDetailFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(RecipeDetailViewModel.class);
         setupMenu();
         binding.buttonAddToShopping.setOnClickListener(v -> openAddToShoppingList(recipeId));
+        if (getChildFragmentManager().findFragmentById(R.id.container_discussion) == null) {
+            getChildFragmentManager().beginTransaction()
+                    .add(R.id.container_discussion, RecipeDiscussionFragment.newInstance(recipeId))
+                    .commit();
+        }
         viewModel.getRecipe(recipeId).observe(getViewLifecycleOwner(), this::showRecipe);
     }
 

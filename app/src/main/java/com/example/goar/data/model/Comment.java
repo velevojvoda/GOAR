@@ -11,7 +11,9 @@ public class Comment {
     private String text;
     private List<String> imageUrls = new ArrayList<>();
     private LocalDateTime createdAt;
+    private LocalDateTime editedAt;
     private String parentCommentId;
+    private boolean deleted;
 
     public Comment(String id, String recipeId, User author, String text, LocalDateTime createdAt) {
         this.id = id;
@@ -40,6 +42,12 @@ public class Comment {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public LocalDateTime getEditedAt() { return editedAt; }
+    public void setEditedAt(LocalDateTime editedAt) { this.editedAt = editedAt; }
+
+    public boolean isDeleted() { return deleted; }
+    public void setDeleted(boolean deleted) { this.deleted = deleted; }
 
     public String getParentCommentId() { return parentCommentId; }
     public void setParentCommentId(String parentCommentId) { this.parentCommentId = parentCommentId; }

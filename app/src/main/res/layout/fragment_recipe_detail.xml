@@ -157,6 +157,12 @@
                     android:layout_marginTop="8dp"
                     android:textAppearance="?attr/textAppearanceBodyLarge" />
 
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/container_discussion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp" />
+
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
