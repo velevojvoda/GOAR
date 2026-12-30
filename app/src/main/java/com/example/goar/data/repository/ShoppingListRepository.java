@@ -96,6 +96,16 @@ public final class ShoppingListRepository {
         save(list);
     }
 
+    public void addItems(String listId, List<ShoppingListItem> items) {
+        ShoppingList list = getListById(listId);
+        if (list == null) return;
+        for (ShoppingListItem item : items) {
+            item.setId(newItemId());
+            list.addOrIncrease(item);
+        }
+        save(list);
+    }
+
     public void updateItem(String listId, String itemId, Double quantity, MeasurementUnit unit) {
         ShoppingList list = getListById(listId);
         if (list == null) return;

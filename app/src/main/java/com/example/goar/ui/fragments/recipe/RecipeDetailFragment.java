@@ -21,6 +21,7 @@ import com.example.goar.data.model.RecipeStep;
 import com.example.goar.databinding.FragmentRecipeDetailBinding;
 import com.example.goar.databinding.ItemRecipeIngredientBinding;
 import com.example.goar.databinding.ItemRecipeStepBinding;
+import com.example.goar.ui.fragments.shopping.AddToShoppingListFragment;
 
 import android.content.Context;
 import android.view.Menu;
@@ -59,6 +60,7 @@ public class RecipeDetailFragment extends Fragment {
         String recipeId = requireArguments().getString(ARG_RECIPE_ID);
         viewModel = new ViewModelProvider(this).get(RecipeDetailViewModel.class);
         setupMenu();
+        binding.buttonAddToShopping.setOnClickListener(v -> openAddToShoppingList(recipeId));
         viewModel.getRecipe(recipeId).observe(getViewLifecycleOwner(), this::showRecipe);
     }
 
@@ -95,6 +97,12 @@ public class RecipeDetailFragment extends Fragment {
         Bundle args = new Bundle();
         args.putString(RecipeFormFragment.ARG_RECIPE_ID, recipe.getId());
         NavHostFragment.findNavController(this).navigate(R.id.nav_recipe_form, args);
+    }
+
+    private void openAddToShoppingList(String recipeId) {
+        Bundle args = new Bundle();
+        args.putString(AddToShoppingListFragment.ARG_RECIPE_ID, recipeId);
+        NavHostFragment.findNavController(this).navigate(R.id.nav_add_to_shopping_list, args);
     }
 
     private void confirmDelete(Recipe recipe) {
@@ -159,6 +167,7 @@ public class RecipeDetailFragment extends Fragment {
 
     private void showIngredients(List<RecipeIngredient> ingredients) {
         binding.containerIngredients.removeAllViews();
+        binding.buttonAddToShopping.setVisibility(ingredients.isEmpty() ? View.GONE : View.VISIBLE);
         for (RecipeIngredient item : ingredients) {
             ItemRecipeIngredientBinding row = ItemRecipeIngredientBinding.inflate(
                     getLayoutInflater(), binding.containerIngredients, true);

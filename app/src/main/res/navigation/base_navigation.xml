@@ -150,4 +150,14 @@
             app:nullable="true" />
     </fragment>
 
+    <fragment
+        android:id="@+id/nav_add_to_shopping_list"
+        android:name="com.example.goar.ui.fragments.shopping.AddToShoppingListFragment"
+        android:label="@string/shopping_add_from_recipe"
+        tools:layout="@layout/fragment_add_to_shopping_list">
+        <argument
+            android:name="recipeId"
+            app:argType="string" />
+    </fragment>
+
 </navigation>
