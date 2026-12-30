@@ -106,6 +106,15 @@
     <string name="shopping_auto_archived">Shopping completed. The list was moved to the archive.</string>
     <string name="shopping_archived">List archived</string>
     <string name="shopping_reactivated">List reactivated</string>
+    <string name="shopping_add_from_recipe">Add to shopping list</string>
+    <string name="shopping_select_all">All</string>
+    <string name="shopping_select_missing">Not in pantry</string>
+    <string name="shopping_select_none">None</string>
+    <string name="shopping_target_list">Shopping list</string>
+    <string name="shopping_create_new">Create new list</string>
+    <string name="shopping_new_name">New list name</string>
+    <string name="shopping_add_selected">Add ingredients (%1$d)</string>
+    <string name="shopping_added_to">Added to %1$s</string>
     <string name="shopping_copied">New list created</string>
 
     <string name="search_hint">Search recipes by name</string>

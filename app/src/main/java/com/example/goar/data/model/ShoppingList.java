@@ -27,6 +27,16 @@ public class ShoppingList {
         return true;
     }
 
+    public void addOrIncrease(ShoppingListItem newItem) {
+        for (ShoppingListItem item : items) {
+            if (!item.isPurchased() && item.canMergeWith(newItem)) {
+                item.merge(newItem);
+                return;
+            }
+        }
+        items.add(newItem);
+    }
+
     public int getPurchasedCount() {
         int count = 0;
         for (ShoppingListItem item : items) {

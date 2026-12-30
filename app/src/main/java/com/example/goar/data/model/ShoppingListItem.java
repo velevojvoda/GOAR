@@ -14,6 +14,21 @@ public class ShoppingListItem {
         this.unit = unit;
     }
 
+    boolean canMergeWith(ShoppingListItem other) {
+        return ingredient.getId().equals(other.ingredient.getId())
+                && (quantity == null || other.quantity == null || unit == other.unit);
+    }
+
+    void merge(ShoppingListItem other) {
+        if (other.quantity == null) return;
+        if (quantity == null) {
+            quantity = other.quantity;
+            unit = other.unit;
+        } else {
+            quantity = Math.round((quantity + other.quantity) * 1000) / 1000.0;
+        }
+    }
+
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

@@ -104,6 +104,16 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_add_to_shopping"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/shopping_add_from_recipe"
+                    app:icon="@drawable/ic_shopping"
+                    app:iconGravity="textStart" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
