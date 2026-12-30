@@ -3,6 +3,11 @@ package com.example.goar.data.repository;
 import com.example.goar.data.model.Ingredient;
 import com.example.goar.data.model.IngredientType;
 import com.example.goar.data.model.MeasurementUnit;
+import com.google.firebase.Timestamp;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 final class FirestoreConverter {
 
@@ -23,5 +28,17 @@ final class FirestoreConverter {
             if (unit.name().equals(name)) return unit;
         }
         return null;
+    }
+
+    static Timestamp toTimestamp(LocalDateTime dateTime) {
+        if (dateTime == null) return null;
+        Instant instant = dateTime.atZone(ZoneId.systemDefault()).toInstant();
+        return new Timestamp(instant.getEpochSecond(), instant.getNano());
+    }
+
+    static LocalDateTime toLocalDateTime(Timestamp timestamp) {
+        return timestamp == null ? null : LocalDateTime.ofInstant(
+                Instant.ofEpochSecond(timestamp.getSeconds(), timestamp.getNanoseconds()),
+                ZoneId.systemDefault());
     }
 }

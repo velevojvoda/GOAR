@@ -10,15 +10,12 @@ import com.example.goar.data.model.MeasurementUnit;
 import com.example.goar.data.model.ShoppingList;
 import com.example.goar.data.model.ShoppingListItem;
 import com.example.goar.data.model.User;
-import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -224,8 +221,8 @@ public final class ShoppingListRepository {
 
         Map<String, Object> data = new HashMap<>();
         data.put("name", list.getName());
-        data.put("createdAt", toTimestamp(list.getCreatedAt()));
-        data.put("plannedDateTime", toTimestamp(list.getPlannedDateTime()));
+        data.put("createdAt", FirestoreConverter.toTimestamp(list.getCreatedAt()));
+        data.put("plannedDateTime", FirestoreConverter.toTimestamp(list.getPlannedDateTime()));
         data.put("permanent", list.isPermanent());
         data.put("archived", list.isArchived());
         data.put("items", items);
@@ -246,10 +243,10 @@ public final class ShoppingListRepository {
     }
 
     private static ShoppingList toList(DocumentSnapshot document) {
-        LocalDateTime createdAt = toLocalDateTime(document.getTimestamp("createdAt"));
+        LocalDateTime createdAt = FirestoreConverter.toLocalDateTime(document.getTimestamp("createdAt"));
         ShoppingList list = new ShoppingList(document.getId(), document.getString("name"),
                 createdAt != null ? createdAt : LocalDateTime.now());
-        list.setPlannedDateTime(toLocalDateTime(document.getTimestamp("plannedDateTime")));
+        list.setPlannedDateTime(FirestoreConverter.toLocalDateTime(document.getTimestamp("plannedDateTime")));
         list.setPermanent(Boolean.TRUE.equals(document.getBoolean("permanent")));
         list.setArchived(Boolean.TRUE.equals(document.getBoolean("archived")));
 
@@ -273,17 +270,5 @@ public final class ShoppingListRepository {
                 quantity != null ? quantity.doubleValue() : null, unit);
         item.setPurchased(Boolean.TRUE.equals(data.get("purchased")));
         return item;
-    }
-
-    private static Timestamp toTimestamp(LocalDateTime dateTime) {
-        if (dateTime == null) return null;
-        Instant instant = dateTime.atZone(ZoneId.systemDefault()).toInstant();
-        return new Timestamp(instant.getEpochSecond(), instant.getNano());
-    }
-
-    private static LocalDateTime toLocalDateTime(Timestamp timestamp) {
-        return timestamp == null ? null : LocalDateTime.ofInstant(
-                Instant.ofEpochSecond(timestamp.getSeconds(), timestamp.getNanoseconds()),
-                ZoneId.systemDefault());
     }
 }
