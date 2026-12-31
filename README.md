@@ -75,7 +75,7 @@ Shared agreement for the database. Change only after the team agrees.
 | `recipes/{id}` | name, authorId, authorUsername, authorRegion, mealTypeId, dishTypeId, dietTypeId, servings, totalTimeMinutes, mainImageUrl, additionalImageUrls, videoUrl, ingredients[], steps[], origin {country, region, city}, story, createdAt, averageRating, ratingCount, allergenIds[], ingredientIds[], preparationTypes[], originalRecipeId, originalRecipeName, modificationNote | Student 1 |
 | `recipes/{id}/ratings/{userId}` | recipeId, value, createdAt, updatedAt | Student 2 |
 | `recipes/{id}/comments/{id}` | authorId, authorUsername, text, imageUrls, createdAt, editedAt, parentCommentId, deleted | Student 2 |
-| `reports/{id}` | targetType, targetId, recipeId, commentId, photoUrl, reason, reporterId, reporterUsername, createdAt, status, rejectionReason | Student 2 |
+| `reports/{id}` | targetType, targetId, targetText, recipeId, commentId, photoUrl, reason, reporterId, reporterUsername, createdAt, status, rejectionReason | Student 2 |
 | `ingredients/{id}` | name, categoryId, defaultUnit, quantityOptional, type, allergenIds[] | Student 3 |
 | `mealTypes`, `dishTypes`, `dietTypes`, `ingredientCategories`, `allergens` | name | Student 3 |
 | `categoryRequests/{id}` | ingredientName, proposedName, explanation, requesterId, status, adminResponse | Student 3 |
@@ -90,4 +90,5 @@ Notes:
 - `averageRating` and `ratingCount` are updated when a rating changes.
 - A deleted comment that has replies stays with `deleted: true` and empty text, so the replies are kept.
 - One rating per user per recipe: the rating document ID is the user's `uid`.
+- `reports.targetText` is the recipe name or comment text at the time of reporting, so it can be shown after the content is removed.
 - A report can be withdrawn (deleted) only while its status is `NEW`.

@@ -25,6 +25,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         void onReply(Comment comment);
         void onEdit(Comment comment);
         void onDelete(Comment comment);
+        void onReport(Comment comment);
     }
 
     private static final DateTimeFormatter DATE_FORMAT =
@@ -99,13 +100,16 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                     : comment.getText());
             binding.textComment.setEnabled(!deleted);
 
-            int ownVisibility = !deleted && isAuthor.test(comment) ? View.VISIBLE : View.GONE;
+            boolean author = isAuthor.test(comment);
+            int ownVisibility = !deleted && author ? View.VISIBLE : View.GONE;
             binding.buttonReply.setVisibility(deleted ? View.GONE : View.VISIBLE);
             binding.buttonEdit.setVisibility(ownVisibility);
             binding.buttonDelete.setVisibility(ownVisibility);
+            binding.buttonReport.setVisibility(!deleted && !author ? View.VISIBLE : View.GONE);
             binding.buttonReply.setOnClickListener(v -> listener.onReply(comment));
             binding.buttonEdit.setOnClickListener(v -> listener.onEdit(comment));
             binding.buttonDelete.setOnClickListener(v -> listener.onDelete(comment));
+            binding.buttonReport.setOnClickListener(v -> listener.onReport(comment));
         }
     }
 }

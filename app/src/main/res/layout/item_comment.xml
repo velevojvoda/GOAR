@@ -66,6 +66,14 @@
             android:minWidth="0dp"
             android:text="@string/comment_delete" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_report"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:text="@string/report_action" />
+
     </LinearLayout>
 
 </LinearLayout>

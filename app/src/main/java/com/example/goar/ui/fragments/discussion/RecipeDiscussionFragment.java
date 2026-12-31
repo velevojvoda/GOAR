@@ -19,9 +19,11 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.goar.R;
 import com.example.goar.data.model.Comment;
 import com.example.goar.data.model.Rating;
+import com.example.goar.data.model.ReportTargetType;
 import com.example.goar.databinding.DialogCommentBinding;
 import com.example.goar.databinding.FragmentRecipeDiscussionBinding;
 import com.example.goar.ui.adapters.CommentAdapter;
+import com.example.goar.ui.fragments.reports.ReportDialogFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
@@ -106,6 +108,12 @@ public class RecipeDiscussionFragment extends Fragment {
             @Override
             public void onDelete(Comment comment) {
                 confirmDelete(comment);
+            }
+
+            @Override
+            public void onReport(Comment comment) {
+                ReportDialogFragment.show(getChildFragmentManager(), ReportTargetType.COMMENT,
+                        comment.getId(), comment.getRecipeId(), comment.getText());
             }
         });
         binding.recyclerComments.setAdapter(adapter);
