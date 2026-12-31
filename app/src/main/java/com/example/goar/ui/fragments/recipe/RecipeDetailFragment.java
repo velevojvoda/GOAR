@@ -18,10 +18,12 @@ import com.example.goar.data.model.Origin;
 import com.example.goar.data.model.Recipe;
 import com.example.goar.data.model.RecipeIngredient;
 import com.example.goar.data.model.RecipeStep;
+import com.example.goar.data.model.ReportTargetType;
 import com.example.goar.databinding.FragmentRecipeDetailBinding;
 import com.example.goar.databinding.ItemRecipeIngredientBinding;
 import com.example.goar.databinding.ItemRecipeStepBinding;
 import com.example.goar.ui.fragments.discussion.RecipeDiscussionFragment;
+import com.example.goar.ui.fragments.reports.ReportDialogFragment;
 import com.example.goar.ui.fragments.shopping.AddToShoppingListFragment;
 
 import android.content.Context;
@@ -82,6 +84,7 @@ public class RecipeDetailFragment extends Fragment {
                 boolean isAuthor = currentRecipe != null && viewModel.isAuthor(currentRecipe);
                 menu.findItem(R.id.action_edit_recipe).setVisible(isAuthor);
                 menu.findItem(R.id.action_delete_recipe).setVisible(isAuthor);
+                menu.findItem(R.id.action_report_recipe).setVisible(currentRecipe != null && !isAuthor);
             }
 
             @Override
@@ -92,6 +95,11 @@ public class RecipeDetailFragment extends Fragment {
                 }
                 if (menuItem.getItemId() == R.id.action_delete_recipe) {
                     confirmDelete(currentRecipe);
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.action_report_recipe) {
+                    ReportDialogFragment.show(getChildFragmentManager(), ReportTargetType.RECIPE,
+                            currentRecipe.getId(), currentRecipe.getId(), currentRecipe.getName());
                     return true;
                 }
                 return false;

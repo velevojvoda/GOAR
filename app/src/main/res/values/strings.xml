@@ -17,7 +17,6 @@
     <string name="placeholder_map">Map – Student 3</string>
     <string name="placeholder_profile">Profile – Student 1</string>
     <string name="placeholder_favorites">Favorites – Student 1</string>
-    <string name="placeholder_my_reports">My reports – Student 2</string>
     <string name="placeholder_notifications">Notifications – Student 3</string>
     <string name="placeholder_admin">Admin panel – Student 3</string>
 
@@ -171,6 +170,45 @@
     <string name="comment_error_empty">Write something first</string>
     <string name="comment_sort_newest">Newest first</string>
     <string name="comment_sort_oldest">Oldest first</string>
+
+    <string name="reports_title">Reports</string>
+    <string name="reports_tab_new">New</string>
+    <string name="reports_tab_processed">Processed</string>
+    <string name="reports_empty">No reports here</string>
+    <string name="my_reports_empty">You have not reported anything</string>
+    <string name="report_title">Report</string>
+    <string name="report_action">Report</string>
+    <string name="report_recipe">Report recipe</string>
+    <string name="report_comment">Report comment</string>
+    <string name="report_reason">Reason</string>
+    <string name="report_reason_value">Reason: %1$s</string>
+    <string name="report_error_reason">Enter a reason</string>
+    <string name="report_send">Send report</string>
+    <string name="report_sent">Report sent</string>
+    <string name="report_type_recipe">Recipe</string>
+    <string name="report_type_comment">Comment</string>
+    <string name="report_type_photo">Photo</string>
+    <string name="report_status_new">New</string>
+    <string name="report_status_accepted">Accepted</string>
+    <string name="report_status_rejected">Rejected</string>
+    <string name="report_by">Reported by %1$s · %2$s</string>
+    <string name="report_rejection">Rejection reason: %1$s</string>
+    <string name="report_withdraw">Withdraw</string>
+    <string name="report_withdraw_title">Withdraw report?</string>
+    <string name="report_withdraw_message">The admin will no longer see this report.</string>
+    <string name="report_withdrawn">Report withdrawn</string>
+    <string name="report_not_available">This report was withdrawn</string>
+    <string name="report_content_unavailable">This content is no longer available</string>
+    <string name="report_open_recipe">Open recipe</string>
+    <string name="report_accept">Accept</string>
+    <string name="report_accept_title">Accept report?</string>
+    <string name="report_accept_message">Do you also want to remove the reported content?</string>
+    <string name="report_accept_keep">Keep content</string>
+    <string name="report_accept_remove">Remove content</string>
+    <string name="report_reject">Reject</string>
+    <string name="report_reject_title">Reject report</string>
+    <string name="report_processed">Report processed</string>
+    <string name="report_action_failed">This did not work. Check your internet connection and the report status.</string>
 
     <string name="auth_login_title">Log in</string>
     <string name="auth_login_subtitle">Log in to find, save and cook recipes</string>

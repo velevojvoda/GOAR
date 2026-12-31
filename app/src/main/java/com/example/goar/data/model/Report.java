@@ -6,6 +6,8 @@ public class Report {
     private String id;
     private ReportTargetType targetType;
     private String targetId;
+    private String targetText;
+    private String recipeId;
     private String reason;
     private User reporter;
     private LocalDateTime createdAt;
@@ -33,6 +35,12 @@ public class Report {
 
     public String getTargetId() { return targetId; }
     public void setTargetId(String targetId) { this.targetId = targetId; }
+
+    public String getTargetText() { return targetText; }
+    public void setTargetText(String targetText) { this.targetText = targetText; }
+
+    public String getRecipeId() { return recipeId; }
+    public void setRecipeId(String recipeId) { this.recipeId = recipeId; }
 
     public String getReason() { return reason; }
     public void setReason(String reason) { this.reason = reason; }

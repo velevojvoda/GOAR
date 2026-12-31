@@ -12,4 +12,9 @@
         android:title="@string/recipe_delete"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/action_report_recipe"
+        android:title="@string/report_recipe"
+        app:showAsAction="never" />
+
 </menu>

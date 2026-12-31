@@ -160,4 +160,24 @@
             app:argType="string" />
     </fragment>
 
+    <fragment
+        android:id="@+id/nav_admin_reports"
+        android:name="com.example.goar.ui.fragments.reports.AdminReportsFragment"
+        android:label="@string/reports_title"
+        tools:layout="@layout/fragment_admin_reports">
+        <action
+            android:id="@+id/action_admin_reports_to_review"
+            app:destination="@id/nav_report_review" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_report_review"
+        android:name="com.example.goar.ui.fragments.reports.ReportReviewFragment"
+        android:label="@string/report_title"
+        tools:layout="@layout/fragment_report_review">
+        <argument
+            android:name="reportId"
+            app:argType="string" />
+    </fragment>
+
 </navigation>
